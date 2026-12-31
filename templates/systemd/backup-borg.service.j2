@@ -44,6 +44,9 @@ ExecStartPre=-{{ devture_systemd_docker_base_host_command_docker }} run --rm --n
       {% for source in backup_borg_location_source_directories %}
       --mount type=bind,src={{ source }},dst={{ source }},ro \
       {% endfor %}
+      {% for repo in backup_borg_location_repositories | select('match', '/') | list %}
+      --mount type=bind,src={{ repo }},dst={{ repo }} \
+      {% endfor %}
       --tmpfs=/root:rw,noexec,nosuid,size={{ backup_borg_container_tmpfs_root_size }} \
       --tmpfs=/tmp:rw,noexec,nosuid,size={{ backup_borg_container_tmpfs_tmp_size }} \
       {% for arg in backup_borg_container_extra_arguments %}
@@ -64,6 +67,9 @@ ExecStart={{ devture_systemd_docker_base_host_command_docker }} run --rm --name 
       --mount type=bind,src={{ backup_borg_config_path }},dst=/etc/borgmatic.d,ro \
       {% for source in backup_borg_location_source_directories %}
       --mount type=bind,src={{ source }},dst={{ source }},ro \
+      {% endfor %}
+      {% for repo in backup_borg_location_repositories | select('match', '/') | list %}
+      --mount type=bind,src={{ repo }},dst={{ repo }} \
       {% endfor %}
       --tmpfs=/root:rw,noexec,nosuid,size={{ backup_borg_container_tmpfs_root_size }} \
       --tmpfs=/tmp:rw,noexec,nosuid,size={{ backup_borg_container_tmpfs_tmp_size }} \
