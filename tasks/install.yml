@@ -66,6 +66,18 @@
   with_items:
     - "{{ backup_borg_restore_path }}"
 
+- name: Ensure BorgBackup local repository paths exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0750"
+    owner: "{{ backup_borg_uid }}"
+    group: "{{ backup_borg_gid }}"
+  with_items: "{{ backup_borg_location_repositories
+                | select('match', '/')
+                | list
+                }}"
+
 - name: Ensure BorgBackup build paths exist
   ansible.builtin.file:
     path: "{{ item }}"
