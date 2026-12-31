@@ -38,7 +38,6 @@
       You need to define a required configuration setting (`{{ item.name }}`).
   when: "item.when | bool and lookup('vars', item.name, default='') | string | length == 0"
   with_items:
-    - { "name": "backup_borg_ssh_key_private", when: true }
     - { "name": "backup_borg_location_repositories", when: true }
     - { "name": "backup_borg_uid", when: true }
     - { "name": "backup_borg_gid", when: true }
